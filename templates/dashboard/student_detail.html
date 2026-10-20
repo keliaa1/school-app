@@ -1,0 +1,28 @@
+{% extends "dashboard/layout.html" %}
+
+{% block title %}{{ student.full_name }} · {{ school.name }}{% endblock %}
+{% block heading %}Student profile{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'dashboard:students' %}"><i data-lucide="arrow-left"></i> Back to students</a>
+
+<section class="card profile-card">
+  <div class="profile-hero">
+    <span class="avatar avatar--lg">{{ student.initials }}</span>
+    <div>
+      <h2>{{ student.full_name }}</h2>
+      <p class="muted mono">{{ student.student_id }}</p>
+    </div>
+    {% include "dashboard/_status.html" with status=student.status %}
+  </div>
+
+  <dl class="details">
+    <div><dt>Class</dt><dd>{{ student.class_name }}</dd></div>
+    <div><dt>Grade</dt><dd>{{ student.grade }}</dd></div>
+    <div><dt>Gender</dt><dd>{{ student.gender }}</dd></div>
+    <div><dt>Enrollment date</dt><dd>{{ student.enrollment_date|date:"j F Y" }}</dd></div>
+    <div><dt>Homeroom teacher</dt><dd>{% if homeroom %}{{ homeroom.full_name }} <span class="muted">({{ homeroom.subject }})</span>{% else %}—{% endif %}</dd></div>
+    <div><dt>Attendance</dt><dd>{% if student.attendance_rate is not None %}{{ student.attendance_rate }}%{% else %}No record yet{% endif %}</dd></div>
+  </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "dashboard/layout.html" %}
+
+{% block title %}Classes · {{ school.name }}{% endblock %}
+{% block heading %}Classes{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>Classes</h2>
+      <p class="muted">Enrollment, homeroom teacher and attendance for each class.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">Class</th><th scope="col">Grade</th><th scope="col">Students</th><th scope="col">Active</th><th scope="col">Homeroom teacher</th><th scope="col">Attendance</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><a class="student-link" href="{% url 'dashboard:students' %}?class={{ r.name|urlencode }}">{{ r.name }}</a></td>
+          <td>{{ r.grade }}</td>
+          <td>{{ r.student_count }}</td>
+          <td>{{ r.active_count }}</td>
+          <td>{{ r.homeroom_teacher.full_name|default:"—" }}</td>
+          <td>{{ r.attendance_rate }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "accounts/auth_layout.html" %}
+
+{% block title %}Sign in · School Desk{% endblock %}
+
+{% block auth_content %}
+<header class="auth-header">
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to your dashboard.</p>
+</header>
+
+{% if form.non_field_errors %}
+  <div class="alert alert--error" role="alert">
+    <i data-lucide="alert-triangle"></i>
+    <span>{{ form.non_field_errors|join:" " }}</span>
+  </div>
+{% endif %}
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+
+  {% include "accounts/field.html" with field=form.username icon="mail" %}
+
+  <div class="field{% if form.password.errors %} field--error{% endif %}">
+    <label for="{{ form.password.id_for_label }}">Password</label>
+    <div class="input-icon input-icon--toggle">
+      <i data-lucide="key-round"></i>
+      <input type="password" name="password" id="{{ form.password.id_for_label }}"
+             autocomplete="current-password" required>
+      <button type="button" class="toggle-visibility" data-toggle-for="{{ form.password.id_for_label }}"
+              aria-label="Show password"><i data-lucide="eye"></i></button>
+    </div>
+    {% for error in form.password.errors %}
+      <p class="field-error"><i data-lucide="alert-circle"></i> {{ error }}</p>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--block">
+    <i data-lucide="log-in"></i> Sign in
+  </button>
+</form>
+
+<p class="auth-switch">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+{% endblock %}

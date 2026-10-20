@@ -1,0 +1,16 @@
+<form class="filters" method="get" action="{{ action }}" role="search">
+  <div class="input-icon">
+    <i data-lucide="search"></i>
+    <input type="search" name="q" value="{{ q }}" placeholder="Search by name or ID" aria-label="Search by name or student ID">
+  </div>
+  <select name="class" aria-label="Filter by class" data-autosubmit>
+    <option value="">All classes</option>
+    {% for c in classes %}
+      <option value="{{ c }}"{% if c == selected_class %} selected{% endif %}>Class {{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn--secondary">Apply</button>
+  {% if q or selected_class %}
+    <a class="btn btn--ghost" href="{{ action }}">Clear</a>
+  {% endif %}
+</form>

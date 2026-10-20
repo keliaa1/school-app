@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% comment %}
+  Shared shell for every signed-in page (both roles).
+  Child layouts fill: nav, topbar_search, profile_links. Pages fill: heading, content.
+  Expects context: profile (full_name, first_name), school, role, user.
+{% endcomment %}
+
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+      <span>School Desk</span>
+    </div>
+    <nav class="nav">{% block nav %}{% endblock %}</nav>
+    <form method="post" action="{% url 'accounts:logout' %}" class="nav-logout">
+      {% csrf_token %}
+      <button type="submit" class="nav-link"><i data-lucide="log-out"></i> Logout</button>
+    </form>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" data-sidebar-toggle aria-label="Open navigation">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="topbar-title">
+        <p class="eyebrow">{{ school.name }}</p>
+        <h1>{% block heading %}Welcome back, {{ profile.first_name }}{% endblock %}</h1>
+      </div>
+      {% block topbar_search %}{% endblock %}
+      <div class="profile">
+        <button type="button" class="profile-btn" id="profile-button" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu">
+          <span class="avatar">{{ profile.full_name|slice:":1"|upper }}</span>
+          <span class="profile-name">{{ profile.full_name }}</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="profile-menu" id="profile-menu" hidden>
+          <div class="profile-menu-head">
+            <strong>{{ profile.full_name }}</strong>
+            <span class="muted">{{ user.email }}</span>
+            <span class="role-pill">{{ role }}</span>
+          </div>
+          {% block profile_links %}{% endblock %}
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit"><i data-lucide="log-out"></i> Log out</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      {% for message in messages %}
+        <div class="alert alert--{{ message.tags }}" role="status"><i data-lucide="check-circle"></i> <span>{{ message }}</span></div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

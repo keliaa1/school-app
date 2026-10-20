@@ -1,0 +1,30 @@
+{% extends "dashboard/layout.html" %}
+
+{% block title %}Teachers · {{ school.name }}{% endblock %}
+{% block heading %}Teachers{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>Teaching staff</h2>
+      <p class="muted">Subject teachers and their homeroom classes.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Subject</th><th scope="col">Homeroom</th></tr></thead>
+      <tbody>
+        {% for t in teachers %}
+        <tr>
+          <td class="mono">{{ t.teacher_id }}</td>
+          <td>{{ t.full_name }}</td>
+          <td>{{ t.subject }}</td>
+          <td>{{ t.homeroom|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

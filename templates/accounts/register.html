@@ -1,0 +1,127 @@
+{% extends "accounts/auth_layout.html" %}
+
+{% block title %}Create account · School Desk{% endblock %}
+
+{% block auth_content %}
+<header class="auth-header">
+  <h1>Create your account</h1>
+  <p class="muted">Choose your role, then fill in your details.</p>
+</header>
+
+{% if form.non_field_errors %}
+  <div class="alert alert--error" role="alert">{{ form.non_field_errors|join:" " }}</div>
+{% endif %}
+
+<form method="post" novalidate id="register-form"
+      data-strength-url="{% url 'accounts:password_strength' %}"
+      data-min-score="{{ min_score }}">
+  {% csrf_token %}
+
+  <fieldset class="role-picker{% if form.role.errors %} field--error{% endif %}">
+    <legend>{{ form.role.label }}</legend>
+    <div class="role-options">
+      {% for radio in form.role %}
+        <label class="role-option" for="{{ radio.id_for_label }}">
+          {{ radio.tag }}
+          <span class="role-card">
+            <i data-lucide="{% if radio.data.value == 'student' %}backpack{% else %}briefcase{% endif %}"></i>
+            <span>
+              <strong>{{ radio.choice_label }}</strong>
+              <small>{% if radio.data.value == 'student' %}See your class, teachers and profile{% else %}Manage your school's dashboard{% endif %}</small>
+            </span>
+          </span>
+        </label>
+      {% endfor %}
+    </div>
+    {% for error in form.role.errors %}
+      <p class="field-error"><i data-lucide="alert-circle"></i> {{ error }}</p>
+    {% endfor %}
+  </fieldset>
+
+  {% include "accounts/field.html" with field=form.full_name icon="user" %}
+
+  <div data-role-section="administration">
+    {% include "accounts/field.html" with field=form.school_name icon="school" %}
+  </div>
+
+  <div data-role-section="student">
+    {% if has_schools %}
+      {% include "accounts/field.html" with field=form.school icon="school" %}
+      {% include "accounts/field.html" with field=form.class_name icon="book-open" %}
+    {% else %}
+      <div class="alert alert--info">
+        <i data-lucide="info"></i>
+        <span>No schools have signed up yet. Your school's administration needs to create an account first.</span>
+      </div>
+      {% for error in form.school.errors %}
+        <p class="field-error"><i data-lucide="alert-circle"></i> {{ error }}</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  {% include "accounts/field.html" with field=form.email icon="mail" %}
+
+  <div class="field{% if form.password1.errors %} field--error{% endif %}">
+    <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+    <div class="input-icon input-icon--toggle">
+      <i data-lucide="key-round"></i>
+      <input type="password" name="password1" id="{{ form.password1.id_for_label }}"
+             autocomplete="new-password" required aria-describedby="strength-status strength-criteria">
+      <button type="button" class="toggle-visibility" data-toggle-for="{{ form.password1.id_for_label }}"
+              aria-label="Show password"><i data-lucide="eye"></i></button>
+    </div>
+    {% for error in form.password1.errors %}
+      <p class="field-error"><i data-lucide="alert-circle"></i> {{ error }}</p>
+    {% endfor %}
+
+    <div class="strength" id="strength" data-level="none" hidden>
+      <div class="strength-bar" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="strength-status" id="strength-status" aria-live="polite">
+        <span class="strength-label">Checking…</span>
+        <span class="strength-score"></span>
+      </p>
+    </div>
+
+    <div class="criteria" id="strength-criteria">
+      <p class="criteria-title">
+        <i data-lucide="info"></i>
+        passwordkelia gives one point for each of these. You need
+        <strong>{{ min_score }}/5</strong> to continue.
+      </p>
+      <ul>
+        {% for item in criteria %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="field{% if form.password2.errors %} field--error{% endif %}">
+    <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+    <div class="input-icon input-icon--toggle">
+      <i data-lucide="key-round"></i>
+      <input type="password" name="password2" id="{{ form.password2.id_for_label }}"
+             autocomplete="new-password" required aria-describedby="match-status">
+      <button type="button" class="toggle-visibility" data-toggle-for="{{ form.password2.id_for_label }}"
+              aria-label="Show password"><i data-lucide="eye"></i></button>
+    </div>
+    <p class="match-status" id="match-status" aria-live="polite"></p>
+    {% for error in form.password2.errors %}
+      <p class="field-error"><i data-lucide="alert-circle"></i> {{ error }}</p>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--block" id="register-submit">
+    <i data-lucide="user-plus"></i> Create account
+  </button>
+  <p class="submit-hint muted" id="submit-hint" hidden></p>
+</form>
+
+<p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'js/register-role.js' %}"></script>
+<script src="{% static 'js/password-checker.js' %}"></script>
+{% endblock %}

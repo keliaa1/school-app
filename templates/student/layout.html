@@ -1,0 +1,7 @@
+{% extends "app_layout.html" %}
+{% comment %}Student role: personal navigation only.{% endcomment %}
+
+{% block nav %}
+  {% url 'student:index' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'overview' %} is-active{% endif %}"{% if active_nav == 'overview' %} aria-current="page"{% endif %}><i data-lucide="layout-dashboard"></i> My dashboard</a>
+  {% url 'student:my_class' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'class' %} is-active{% endif %}"{% if active_nav == 'class' %} aria-current="page"{% endif %}><i data-lucide="users"></i> My class</a>
+{% endblock %}

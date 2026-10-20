@@ -1,0 +1,23 @@
+{% extends "app_layout.html" %}
+{% comment %}Administration role: school-wide navigation.{% endcomment %}
+
+{% block nav %}
+  {% url 'dashboard:index' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'overview' %} is-active{% endif %}"{% if active_nav == 'overview' %} aria-current="page"{% endif %}><i data-lucide="layout-dashboard"></i> Overview</a>
+  {% url 'dashboard:students' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'students' %} is-active{% endif %}"{% if active_nav == 'students' %} aria-current="page"{% endif %}><i data-lucide="users"></i> Students</a>
+  {% url 'dashboard:classes' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'classes' %} is-active{% endif %}"{% if active_nav == 'classes' %} aria-current="page"{% endif %}><i data-lucide="book-open"></i> Classes</a>
+  {% url 'dashboard:teachers' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'teachers' %} is-active{% endif %}"{% if active_nav == 'teachers' %} aria-current="page"{% endif %}><i data-lucide="presentation"></i> Teachers</a>
+  {% url 'dashboard:attendance' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'attendance' %} is-active{% endif %}"{% if active_nav == 'attendance' %} aria-current="page"{% endif %}><i data-lucide="calendar-check"></i> Attendance</a>
+  {% url 'dashboard:settings' as u %}<a href="{{ u }}" class="nav-link{% if active_nav == 'settings' %} is-active{% endif %}"{% if active_nav == 'settings' %} aria-current="page"{% endif %}><i data-lucide="settings"></i> Settings</a>
+{% endblock %}
+
+{% block topbar_search %}
+  <form class="topbar-search" method="get" action="{% url 'dashboard:students' %}" role="search">
+    <i data-lucide="search"></i>
+    <input type="search" name="q" placeholder="Search students…" aria-label="Search students"
+           value="{% if active_nav == 'students' %}{{ q }}{% endif %}">
+  </form>
+{% endblock %}
+
+{% block profile_links %}
+  <a href="{% url 'dashboard:settings' %}"><i data-lucide="settings"></i> Settings</a>
+{% endblock %}

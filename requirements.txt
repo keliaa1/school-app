@@ -1,0 +1,28 @@
+# Install with:
+#   pip install -r requirements.txt
+#
+# passwordkelia is published only on TestPyPI, so TestPyPI is added as an
+# EXTRA index. Every package is pinned with sha256 hashes taken from its
+# official index (PyPI for Django & co., TestPyPI for passwordkelia), so pip
+# rejects any look-alike file another index might serve under the same name.
+# When upgrading a package, regenerate its hashes.
+--extra-index-url https://test.pypi.org/simple/
+
+Django==6.1.2 \
+    --hash=sha256:141efee6ec64d1db6db90683bf734c550102450f444fb099063b0be1bd27d991 \
+    --hash=sha256:a1e92451ccb8b514e91bbb3b6d186d20b4030558f116b5d9de6535455ff210b7
+asgiref==3.12.1 \
+    --hash=sha256:fe386d1c2bff7259ea95929266d12a8cf9a8b5a1c2598402967d8792e7a7c094 \
+    --hash=sha256:59dcb51c272ad209d59bed5708a64a333083e86017d7fcdd67498eeab7784340
+sqlparse==0.6.0 \
+    --hash=sha256:b861c0288ce2fa56209a9a6412d2e066ac664b3873b89c26c9d8415e8e32996f \
+    --hash=sha256:113c35c75365ab9cc9c7231d68c6428fb11c085fc8e9eb1ad659b7ddbf6cd2b9
+tzdata==2026.5 ; sys_platform == "win32" \
+    --hash=sha256:b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac \
+    --hash=sha256:8cc73c0a0bfca7dbfa59235d60b2eff82231dee33f53d206db1acd9173cfc0a7
+
+# Password-strength analysis (import name: kelissword). No dependencies,
+# runs locally, no network calls.
+passwordkelia==0.0.2 \
+    --hash=sha256:177b712ace680e7a5756d4ed4c78d8b0347367ca2377c1500ddd222fe98f68bf \
+    --hash=sha256:9998ce80e49e558ae87abd04ccd07769c85b60a00a7f83ded20b4a5e709254f1

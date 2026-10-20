@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<main class="auth-shell">
+  <aside class="auth-aside" aria-hidden="true">
+    <div class="brand brand--light">
+      <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+      <span>School Desk</span>
+    </div>
+    <div class="auth-aside-copy">
+      <h2>Your school at a glance.</h2>
+      <p>Students, classes, teachers and attendance in one calm, secure place.</p>
+      <ul class="auth-points">
+        <li><i data-lucide="shield-check"></i> Passwords checked with passwordkelia, stored only as secure hashes</li>
+        <li><i data-lucide="lock"></i> Everyone sees only their own school's information</li>
+        <li><i data-lucide="layout-dashboard"></i> A dashboard for administrators and one for students</li>
+      </ul>
+    </div>
+  </aside>
+
+  <section class="auth-main">
+    <div class="auth-card">
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="alert alert--{{ message.tags }}" role="status">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block auth_content %}{% endblock %}
+    </div>
+  </section>
+</main>
+{% endblock %}

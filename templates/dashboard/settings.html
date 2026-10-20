@@ -1,0 +1,22 @@
+{% extends "dashboard/layout.html" %}
+
+{% block title %}Settings · {{ school.name }}{% endblock %}
+{% block heading %}Settings{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>Account <span class="tag">Read-only</span></h2>
+      <p class="muted">Editing profile details is planned for a later release.</p>
+    </div>
+  </div>
+  <dl class="details">
+    <div><dt>Administrator</dt><dd>{{ profile.full_name }}</dd></div>
+    <div><dt>Role</dt><dd>{{ role }}</dd></div>
+    <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+    <div><dt>School</dt><dd>{{ school.name }}</dd></div>
+    <div><dt>Account created</dt><dd>{{ user.date_joined|date:"j F Y" }}</dd></div>
+  </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "student/layout.html" %}
+
+{% block title %}My class · {{ school.name }}{% endblock %}
+{% block heading %}Class {{ profile.class_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>Classmates</h2>
+      <p class="muted">
+        {{ classmates|length }} classmate{{ classmates|length|pluralize }}
+        {% if homeroom %}· Homeroom teacher: <strong>{{ homeroom.full_name }}</strong>{% endif %}
+      </p>
+    </div>
+  </div>
+
+  {% if classmates %}
+    <ul class="list list--grid">
+      {% for s in classmates %}
+        <li><span class="avatar avatar--sm">{{ s.initials }}</span> {{ s.full_name }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">
+      <i data-lucide="users"></i>
+      <h3>No classmates yet</h3>
+      <p class="muted">Nobody else is in class {{ profile.class_name }} yet.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

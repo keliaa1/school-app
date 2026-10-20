@@ -1,0 +1,24 @@
+{% extends "dashboard/layout.html" %}
+
+{% block title %}Attendance · {{ school.name }}{% endblock %}
+{% block heading %}Attendance{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>Attendance by class</h2>
+      <p class="muted">School-wide average for active students: <strong>{{ overall }}%</strong>.</p>
+    </div>
+  </div>
+  <ul class="bars">
+    {% for r in rows %}
+    <li>
+      <span class="bars-label">Class {{ r.name }}</span>
+      <span class="bars-track"><span class="bars-fill" style="width: {{ r.attendance_rate }}%"></span></span>
+      <span class="bars-value">{{ r.attendance_rate }}%</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

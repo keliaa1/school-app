@@ -1,0 +1,76 @@
+{% extends "student/layout.html" %}
+
+{% block title %}My dashboard · {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="stats" aria-label="Summary">
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="book-open"></i></span>
+    <div>
+      <p class="stat-label">My class</p>
+      <p class="stat-value">{{ profile.class_name }}</p>
+      <p class="stat-meta">Grade {{ profile.class_name|cut:"A"|cut:"B" }}</p>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="users"></i></span>
+    <div>
+      <p class="stat-label">Classmates</p>
+      <p class="stat-value">{{ classmates|length }}</p>
+      <p class="stat-meta">In class {{ profile.class_name }}</p>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="user-round"></i></span>
+    <div>
+      <p class="stat-label">Homeroom teacher</p>
+      <p class="stat-value stat-value--text">{{ homeroom.full_name|default:"Not assigned" }}</p>
+      <p class="stat-meta">{{ homeroom.subject|default:"" }}</p>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="calendar-check"></i></span>
+    <div>
+      <p class="stat-label">Member since</p>
+      <p class="stat-value stat-value--text">{{ profile.created_at|date:"j M Y" }}</p>
+      <p class="stat-meta">Status: Active</p>
+    </div>
+  </article>
+</section>
+
+<div class="split">
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>My profile</h2>
+        <p class="muted">Contact your school administration to change these details.</p>
+      </div>
+    </div>
+    <dl class="details">
+      <div><dt>Student ID</dt><dd class="mono">{{ profile.student_id }}</dd></div>
+      <div><dt>Full name</dt><dd>{{ profile.full_name }}</dd></div>
+      <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+      <div><dt>School</dt><dd>{{ school.name }}</dd></div>
+      <div><dt>Class</dt><dd>{{ profile.class_name }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>My teachers</h2>
+        <p class="muted">Subject teachers at {{ school.name }}</p>
+      </div>
+    </div>
+    <ul class="list">
+      {% for t in teachers %}
+        <li>
+          <span class="avatar avatar--sm">{{ t.full_name|slice:":1" }}</span>
+          <span><strong>{{ t.full_name }}</strong><span class="muted"> · {{ t.subject }}</span></span>
+          {% if t.homeroom == profile.class_name %}<span class="badge badge--active">Homeroom</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

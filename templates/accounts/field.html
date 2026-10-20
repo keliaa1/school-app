@@ -1,0 +1,14 @@
+<div class="field{% if field.errors %} field--error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% if icon %}
+    <div class="input-icon">
+      <i data-lucide="{{ icon }}"></i>
+      {{ field }}
+    </div>
+  {% else %}
+    {{ field }}
+  {% endif %}
+  {% for error in field.errors %}
+    <p class="field-error" id="{{ field.id_for_label }}-error"><i data-lucide="alert-circle"></i> {{ error }}</p>
+  {% endfor %}
+</div>

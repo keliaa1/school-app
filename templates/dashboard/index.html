@@ -1,0 +1,53 @@
+{% extends "dashboard/layout.html" %}
+
+{% block title %}Overview · {{ school.name }}{% endblock %}
+
+{% block content %}
+<section class="stats" aria-label="Summary">
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="users"></i></span>
+    <div>
+      <p class="stat-label">Total students</p>
+      <p class="stat-value">{{ stats.total_students }}</p>
+      <p class="stat-meta">{{ stats.active_students }} currently active</p>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="book-open"></i></span>
+    <div>
+      <p class="stat-label">Total classes</p>
+      <p class="stat-value">{{ stats.total_classes }}</p>
+      <p class="stat-meta">Grades 7–10</p>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="presentation"></i></span>
+    <div>
+      <p class="stat-label">Total teachers</p>
+      <p class="stat-value">{{ stats.total_teachers }}</p>
+      <p class="stat-meta">Across all subjects</p>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon"><i data-lucide="calendar-check"></i></span>
+    <div>
+      <p class="stat-label">Attendance</p>
+      <p class="stat-value">{{ stats.attendance_rate }}%</p>
+      <p class="stat-meta">Average across active students</p>
+    </div>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>Recent students</h2>
+      <p class="muted">Most recently enrolled{% if q or selected_class %} · {{ match_count }} match{{ match_count|pluralize:"es" }}{% endif %}</p>
+    </div>
+    <a class="btn btn--ghost" href="{% url 'dashboard:students' %}">View all <i data-lucide="arrow-right"></i></a>
+  </div>
+  {% url 'dashboard:index' as action %}
+  {% include "dashboard/_student_filters.html" with action=action %}
+  {% include "dashboard/_student_table.html" %}
+</section>
+{% endblock %}
